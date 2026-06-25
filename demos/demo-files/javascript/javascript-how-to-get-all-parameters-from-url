@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript – How To Get All Parameters From URL</title>
+    <style type="text/css">
+        table { border: 0px; }
+        tr:first-child td { font-weight: bold; }
+        tr td { padding: 0 10px; }
+    </style>
+</head>
+<body>
+    <table>
+        <tbody>
+            <tr>
+                <td>Parameter name</td>
+                <td>Parameter value</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script type="text/javascript">
+
+        var queryString, queryStringParts,
+            extracted, paramName, paramValue;
+        
+        // get query string from the current URL
+        queryString = window.location.search.substr(1);
+        queryStringParts = queryString.split('&');
+                
+        // extract parameter name and value 
+        for (var i = 0; i < queryStringParts.length; i++) {
+            extracted = queryStringParts[i].split('=');
+            paramName = extracted[0];
+            paramValue = extracted[1];
+            
+            var tr = '<tr><td>' + paramName + '</td><td>' + paramValue + '</td></tr>'
+            document.getElementsByTagName('tbody')[0].insertAdjacentHTML('beforeend', tr);
+        }
+
+        
+    </script>
+
+
+
+    <br><br><div><a href="https://bytenota.com/javascript-how-to-get-all-parameters-from-url/" target="_blank" rel="noopener">← Back to the post.</a></div>
+
+</body>
+</html>

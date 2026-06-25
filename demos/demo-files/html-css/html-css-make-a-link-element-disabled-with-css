@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HTML/CSS - Make a link element disabled with CSS | ByteNota</title>
+
+    <style type="text/css">
+        a { text-decoration: none }
+        a.disabled {
+            pointer-events: none;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://google.com" class="disabled">Go to Google.com (This link is disabled)</a>
+		
+		
+		
+		<br><br><div><a href="https://bytenota.com/html-css-make-a-link-element-disabled-with-css/" target="_blank" rel="noopener">&larr; Back to the post.</a></div>
+</body>
+</html>

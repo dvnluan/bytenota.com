@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript – Check If URL Contains Query String | ByteNota</title>
+</head>
+<body>
+    <h3>Current URL:</h3>
+    <p id="url"></p>
+    <h3>Result:</h3>
+    <p id="result"></p>
+	
+    <script type="text/javascript">
+    
+        function detectQueryString() {
+			var currentQueryString = window.location.search;
+			if (currentQueryString) {
+				return true;
+			} else {
+			    return false;
+			}
+		}
+
+
+        document.getElementById('url').innerHTML = window.location.href;
+		
+        if (detectQueryString()) {
+            document.getElementById('result').innerHTML = 'The current URL contains query string.';
+        } else {
+            document.getElementById('result').innerHTML = 'The current URL does not contain query string.';
+        }
+		
+    </script>
+		
+		
+		
+	<br><br><div><a href="https://bytenota.com/javascript-check-if-url-contains-query-string/" target="_blank" rel="noopener">&larr; Back to the post.</a></div>
+</body>
+</html>

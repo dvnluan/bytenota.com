@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript – Get Local Timezone of Client | ByteNota</title>
+</head>
+<body>
+    <h3>Your Local Timezone:</h3>
+    <p id="result"></p>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jstimezonedetect/1.0.4/jstz.min.js"></script>
+
+    <script type="text/javascript">
+    
+        function getClientLocalTimezone() {
+            var localTimezone = null;
+            
+            if (typeof Intl !== 'undefined') {
+                // use Intl approach
+                localTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            }
+            
+            if (!localTimezone) {
+                // use jstz approach in IE browser
+                localTimezone = jstz.determine().name();
+            }
+
+            return localTimezone;
+        }
+
+
+        var localTimezone = getClientLocalTimezone();
+        document.getElementById('result').innerHTML = localTimezone;
+
+    </script>
+	
+		
+		
+		<br><br><div><a href="https://bytenota.com/javascript-get-local-timezone-of-client/" target="_blank" rel="noopener">&larr; Back to the post.</a></div>
+</body>
+</html>

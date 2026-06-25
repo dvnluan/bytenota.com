@@ -1,0 +1,55 @@
+# BEGIN LSCACHE
+# END LSCACHE
+# BEGIN NON_LSCACHE
+# END NON_LSCACHE
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# SSL Redirection
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# demos page
+RewriteRule ^demos/tryit demos/tryit.php [L]
+RewriteRule ^demos$ https://bytenota.com/demos/tryit [R=301,L,NE]
+
+# BEGIN WordPress
+# The directives (lines) between "BEGIN WordPress" and "END WordPress" are
+# dynamically generated, and should only be modified via WordPress filters.
+# Any changes to the directives between these markers will be overwritten.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
+
+# END WordPress
+
+
+# 301 Redirection
+RewriteRule javascript-implement-html5-session-storage https://bytenota.com/javascript-how-to-store-data-in-html5-session-storage [R=301,L,NE]
+RewriteRule javascript-implement-html5-local-storage https://bytenota.com/javascript-how-to-store-data-in-html5-local-storage [R=301,L,NE]
+
+RewriteRule return-the-version-of-ie-browser-using-javascript https://bytenota.com/get-ie-browser-version-using-javascript [R=301,L,NE]
+RewriteRule return-the-version-of-ie-browser-using-php https://bytenota.com/get-ie-browser-version-using-php [R=301,L,NE]
+RewriteRule return-the-version-of-ie-browser-using-java https://bytenota.com/get-ie-browser-version-using-java [R=301,L,NE]
+
+RewriteRule get-ie-browser-version-using-csharp https://bytenota.com/aspnet-get-ie-browser-version-using-csharp [R=301,L,NE]
+RewriteRule jetty-quickstart-guide https://bytenota.com/installing-and-starting-jetty-application-server [R=301,L,NE]
+RewriteRule how-to-solve-netbeans-ides-projects-window-is-not-visible https://bytenota.com/how-to-solve-netbeans-ides-projects-window-not-displaying [R=301,L,NE]
+
+RewriteRule angular-7-creating-a-hello-world-application https://bytenota.com/angular-creating-a-hello-world-application [R=301,L,NE]
+RewriteRule angular6-creating-a-hello-world-application https://bytenota.com/angular-creating-a-hello-world-application [R=301,L,NE]
+
+
+RewriteRule codeigniter4-creating-a-hello-world-application/ https://bytenota.com/codeigniter-creating-a-hello-world-application [R=301,L,NE]
+
+
+
+
+</IfModule>

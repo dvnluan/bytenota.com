@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Make DIV Element readonly with CSS</title>
+    <style type="text/css">
+        div.message {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="message">
+        <p>This is an example that demonstrates how to make div element to be readyonly with CSS aprroach</p>
+    </div>
+		
+		
+		<br><br><div><a href="https://bytenota.com/make-div-element-readonly-with-css/" target="_blank" rel="noopener">&larr; Back to the post.</a></div>
+</body>
+</html>

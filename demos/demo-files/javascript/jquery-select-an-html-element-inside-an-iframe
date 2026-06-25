@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery – Select an HTML Element inside an iFrame</title>
+</head>
+<body>
+    <h4>iFrame:</h4>
+    <iframe id="iframe1" src="https://bytenota.com/demos/demo-files/iframes/sub-page.html"></iframe>
+	
+    
+    <h4>Content in iFrame:</h4>
+    <div id="iframe-content"></div>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script type="text/javascript">
+        
+        $(function() {
+            var iframe = $('#iframe1');
+            iframe.on('load', function() {
+                // iframe content
+                var iframeContents = $(this).contents();
+
+                // find #message in iframe contents
+                var element = iframeContents.find('#message');
+
+                // get element value
+                var message = element.html();
+
+                // display element value in view
+                $('#iframe-content').html(message);
+            })
+        });
+
+    </script>
+		
+		
+		<br><br><div><a href="https://bytenota.com/jquery-select-an-html-element-inside-an-iframe/" target="_blank" rel="noopener">← Back to the post.</a></div>
+
+</body>
+</html>

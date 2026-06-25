@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript – Check If URL Contains Query String | ByteNota</title>
+</head>
+<body>
+	<h2>* Example 1:</h3>
+    <h3>Current URL:</h3>
+    <p id="url1"></p>
+    <h3>Result:</h3>
+    <p id="result1"></p>
+	
+	<h2>* Example 2:</h3>
+    <h3>URL:</h3>
+    <p id="url2"></p>
+    <h3>Result:</h3>
+    <p id="result2"></p>
+	
+    <script type="text/javascript">
+    
+        function detectQueryString(url) {
+            // regex pattern for detecting ? character
+            var pattern = new RegExp(/\?.+=.*/g);
+
+            return pattern.test(url);
+        }
+	
+		// example 1
+        document.getElementById('url1').innerHTML = window.location.href;
+		
+		// get the current URL
+        var currentUrl = window.location.href;
+		
+        if (detectQueryString(currentUrl)) {
+            document.getElementById('result1').innerHTML = 'The current URL contains query string.';
+        } else {
+            document.getElementById('result1').innerHTML = 'The current URL does not contain query string.';
+        }
+		
+		
+		// example 2
+        document.getElementById('url2').innerHTML = window.location.href;
+		
+		// get the current URL
+        var url2 = 'https://bytenota.com/contact?name=David&age=20';
+		
+        if (detectQueryString(url2)) {
+            document.getElementById('result2').innerHTML = 'The given URL contains query string.';
+        } else {
+            document.getElementById('result2').innerHTML = 'The given URL does not contain query string.';
+        }
+
+    </script>
+		
+		
+		
+	<br><br><div><a href="https://bytenota.com/javascript-check-if-url-contains-query-string/" target="_blank" rel="noopener">&larr; Back to the post.</a></div>
+</body>
+</html>

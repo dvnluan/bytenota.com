@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript – Replace Last Occurrence of a String</title>
+</head>
+<body>
+    <h3>Results:</h3>
+    <p id="result1"></p>
+    <p id="result2"></p>
+
+
+    <script type="text/javascript">
+        function replaceLast(find, replace, string) {
+            var lastIndex = string.lastIndexOf(find);
+            
+            if (lastIndex === -1) {
+                return string;
+            }
+            
+            var beginString = string.substring(0, lastIndex);
+            var endString = string.substring(lastIndex + find.length);
+            
+            return beginString + replace + endString;
+        }
+
+        var str1 = "Hello World-";
+        var newStr1 = replaceLast("-", "", str1);
+        document.getElementById('result1').innerHTML = newStr1;
+
+        var str2 = "Foo and Bar. Hello Bar";
+        var newStr2 = replaceLast("Bar", "guys", str2);
+        document.getElementById('result2').innerHTML = newStr2;
+
+    </script>
+	
+		
+		
+		<br><br><div><a href="https://bytenota.com/javascript-replace-last-occurrence-of-a-string/" target="_blank" rel="noopener">&larr; Back to the post.</a></div>
+</body>
+</html>
